@@ -1,0 +1,224 @@
+{
+  "info": {
+    "name": "Full-Stack Interview Challenges",
+    "description": "API Collection สำหรับทดสอบ 3 Challenges",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Challenge 1: Data Processing",
+      "item": [
+        {
+          "name": "Seed Data",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/dev/seed?users=50000&orders=500000&products=10000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["dev", "seed"],
+              "query": [
+                { "key": "users", "value": "50000" },
+                { "key": "orders", "value": "500000" },
+                { "key": "products", "value": "10000" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Users (Page 1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/users?page=1&pageSize=50&sortBy=name&sortDir=asc",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "50" },
+                { "key": "sortBy", "value": "name" },
+                { "key": "sortDir", "value": "asc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/users?page=1&pageSize=50&search=john",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "50" },
+                { "key": "search", "value": "john" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/users/1/orders?page=1&pageSize=20",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "users", "1", "orders"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/stats",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Challenge 2: Tree Hierarchy",
+      "item": [
+        {
+          "name": "Seed Tree",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/dev/seed?breadth=20&depth=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["dev", "seed"],
+              "query": [
+                { "key": "breadth", "value": "20" },
+                { "key": "depth", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Root Nodes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/nodes/root",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "nodes", "root"]
+            }
+          }
+        },
+        {
+          "name": "Get Node Children",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/nodes/1/children",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "nodes", "1", "children"]
+            }
+          }
+        },
+        {
+          "name": "Search Nodes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/search?q=alpha&limit=100",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "search"],
+              "query": [
+                { "key": "q", "value": "alpha" },
+                { "key": "limit", "value": "100" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Challenge 3: Real-time Dashboard",
+      "item": [
+        {
+          "name": "Get Quote Snapshot",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/quotes/snapshot?symbols=AAPL,MSFT,GOOG",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "quotes", "snapshot"],
+              "query": [
+                { "key": "symbols", "value": "AAPL,MSFT,GOOG" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Available Symbols",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/quotes/available",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "quotes", "available"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["health"]
+        }
+      }
+    }
+  ]
+}
+
